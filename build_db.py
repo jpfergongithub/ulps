@@ -161,10 +161,10 @@ bargainingStatus_map = {1: 'In Progress',
 ####################################################
 # Read in data files from raw sources
 ####################################################
-outfile = os.path.relpath('../data/ulps.db')
+outfile = os.path.relpath('./ulps.db')
 # Pre-CHIPS data comes in two files that need concatenating
-infile_6376 = os.path.relpath('../canonical/pre-CHIPS/unf.labprac.c6376')
-infile_7686 = os.path.relpath('../canonical/pre-CHIPS/unf.labprac.c7686')
+infile_6376 = os.path.relpath('data_sources/unf.labprac.c6376')
+infile_7686 = os.path.relpath('data_sources/unf.labprac.c7686')
 columns_old = ['region', 'caseType', 'caseNumber', 'dateFiled',
                'county', 'state', 'industry', 'complainant',
                'respondent', 'numberEmployed', 'allegations',
@@ -191,7 +191,7 @@ ulp1 = ulp1.drop(['blank', 'solicitationInvestigationStage',
                   'witnessContact', 'final', 'xControl',
                   'other8bAllegations'], axis=1)
 # CHIPS data
-infile_8499 = os.path.relpath('../data/ulp8499-C.txt')
+infile_8499 = os.path.relpath('data_sources/ulp8499-C.txt')
 columns_new = ['category', 'region', 'caseType', 'caseNumber',
                'Suffix', 'SetId', 'segmentDate', 'sequence',
                'filler', 'lastActionDate', 'dateFiled', 'county',
@@ -585,7 +585,7 @@ for stid in state_map.keys():
         continue
     else:
         state = state_map[stid]
-        infile = os.path.relpath('../canonical/state_pop/%sPOP.CSV' % state)
+        infile = os.path.relpath('data_sources/state_pop/%sPOP.CSV' % state)
         df = pd.read_csv(infile, header=0)
         df['year'] = df['DATE'].str[0:4].astype(float).astype('Int64')
         popvar = '%sPOP' % state
@@ -611,7 +611,7 @@ st_pops[['statename', 'state', 'year', 'population']].to_sql(
 # Adding in state union density
 ####################################################
 df = pd.read_csv(os.path.relpath(
-    '../canonical/state_density_unionstats.csv')).rename(
+    'data_sources/state_density_unionstats.csv')).rename(
         columns={'stateid': 'state', 'mem': 'density'})
 
 sql_create_density_table = '''CREATE TABLE IF NOT EXISTS stdensity (
@@ -629,7 +629,7 @@ df[['state', 'year', 'statename', 'density']].to_sql(
 # Read in r-cases created from Stata script,
 # pull_r_cases.do
 ####################################################
-infile = os.path.relpath('../data/representation_cases.csv')
+infile = os.path.relpath('data_sources/representation_cases.csv')
 df = pd.read_csv(infile, header=0, index_col=0, na_values='.')
 df = df.reset_index()
 
